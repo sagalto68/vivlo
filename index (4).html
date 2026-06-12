@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivlo — Más que una experiencia. Un recuerdo.</title>
+<meta name="description" content="Experiencias que se sienten, recuerdos que se quedan. Cumpleaños, bodas, despedidas y más.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --night:#1a0a2e; --deep:#2D1B4E; --deeper:#231440;
+  --coral:#FF6B6B; --gold:#FFD166; --cream:#F7F3EE; --mist:#9B8AAA;
+  --c-cumple:#FF6B6B; --c-soltera:#D946EF; --c-soltero:#22C55E;
+  --c-cita:#F43F5E; --c-bautizo:#06B6D4; --c-boda:#FFD166;
+  --c-quiz:#a78bfa;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--night);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--cream);
+  overflow-x:hidden;
+  /* Grain texture */
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+}
+
+/* LOGO */
+.logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;letter-spacing:3px;color:var(--cream);text-transform:uppercase;display:flex;align-items:center;text-decoration:none;}
+.logo .o{display:inline-block;color:var(--coral);animation:beat 2.6s ease-in-out infinite;transform-origin:center;}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(var(--night),transparent);transition:all .4s;}
+nav.scrolled{background:rgba(26,10,46,.96);backdrop-filter:blur(24px);padding:14px 48px;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:12px;font-weight:500;color:var(--mist);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--cream);}
+.nav-cta{padding:9px 20px;border-radius:100px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:transform .2s,box-shadow .2s;}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,107,.4);}
+@media(max-width:768px){nav,nav.scrolled{padding:16px 20px;}.nav-links{display:none;}}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 72px;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;will-change:transform;}
+.orb-1{width:480px;height:480px;background:radial-gradient(circle,rgba(255,107,107,.16) 0%,transparent 70%);top:-80px;left:-80px;animation:drift1 16s ease-in-out infinite alternate;}
+.orb-2{width:380px;height:380px;background:radial-gradient(circle,rgba(255,209,102,.1) 0%,transparent 70%);bottom:-40px;right:-60px;animation:drift2 20s ease-in-out infinite alternate;}
+.orb-3{width:280px;height:280px;background:radial-gradient(circle,rgba(155,138,170,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);}
+@keyframes drift1{from{transform:translate(0,0)}to{transform:translate(32px,24px)}}
+@keyframes drift2{from{transform:translate(0,0)}to{transform:translate(-24px,-16px)}}
+.hero-eyebrow{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:24px;font-family:'Plus Jakarta Sans',sans-serif;position:relative;z-index:1;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,11vw,152px);font-weight:300;line-height:.9;color:var(--cream);letter-spacing:-2px;position:relative;z-index:1;}
+.hero-title em{font-style:italic;color:var(--coral);display:block;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,1.8vw,22px);color:var(--mist);margin-top:22px;font-weight:300;font-style:italic;position:relative;z-index:1;}
+.hero-actions{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+.btn-coral{padding:14px 32px;border-radius:100px;background:var(--coral);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.btn-coral:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,107,107,.45);}
+.btn-ghost{padding:14px 28px;border-radius:100px;border:1px solid rgba(247,243,238,.18);color:var(--cream);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:500;background:transparent;cursor:pointer;transition:border-color .2s;}
+.btn-ghost:hover{border-color:rgba(247,243,238,.45);}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mist);font-size:9px;letter-spacing:3px;text-transform:uppercase;opacity:.4;}
+.scroll-line{width:1px;height:28px;background:linear-gradient(var(--mist),transparent);animation:sa 2s ease-in-out infinite;}
+@keyframes sa{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ══ SECCIÓN ══ */
+.sec{padding:80px 40px;max-width:1100px;margin:0 auto;}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:12px;font-family:'Plus Jakarta Sans',sans-serif;}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--cream);line-height:1;letter-spacing:-1px;}
+.h2 em{font-style:italic;color:var(--coral);}
+.sub{font-size:14px;color:#b8a8cc;font-weight:300;line-height:1.7;max-width:420px;margin-top:12px;}
+@media(max-width:768px){.sec{padding:56px 20px;}}
+hr{border:none;border-top:1px solid rgba(255,255,255,.06);}
+
+/* ══ TRIO PROPOSICIÓN DE VALOR ══ */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:18px;overflow:hidden;margin-top:44px;}
+.trio-item{background:var(--deep);padding:36px 28px;position:relative;overflow:hidden;transition:background .3s;}
+.trio-item:hover{background:#3a2460;}
+.trio-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--coral);transform:scaleX(0);transition:transform .35s;transform-origin:left;}
+.trio-item:hover::after{transform:scaleX(1);}
+.trio-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--cream);margin-bottom:8px;line-height:1.2;}
+.trio-body{font-size:13px;color:#c0b0d4;line-height:1.75;font-weight:300;}
+@media(max-width:700px){.trio{grid-template-columns:1fr;}}
+
+/* ══ SELECTOR DE EXPERIENCIAS ══ */
+.selector-sec{padding:80px 40px;max-width:1100px;margin:0 auto;}
+@media(max-width:768px){.selector-sec{padding:56px 20px;}}
+
+.steps-bar{display:flex;align-items:center;margin-bottom:40px;}
+.si{display:flex;align-items:center;gap:8px;}
+.si-n{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0;transition:all .3s;}
+.si-n.act{background:var(--coral);color:#fff;}
+.si-n.don{background:rgba(74,222,128,.2);color:#4ade80;}
+.si-n.idl{background:rgba(255,255,255,.08);color:#444;}
+.si-l{font-size:11px;font-weight:600;color:var(--mist);white-space:nowrap;}
+.si.act .si-l{color:var(--cream);}
+.si.don .si-l{color:#4ade80;}
+.si-line{flex:1;height:1px;background:rgba(255,255,255,.08);margin:0 12px;min-width:12px;}
+
+/* Events grid */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.event-card{background:var(--deep);border-radius:16px;padding:20px 14px;text-align:center;cursor:pointer;border:1.5px solid rgba(255,255,255,.07);transition:transform .25s,box-shadow .25s,border-color .2s,background .2s;position:relative;user-select:none;}
+.event-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(255,107,107,.18);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.05);}
+.event-card.selected{border-color:var(--coral);background:rgba(255,107,107,.1);box-shadow:0 8px 28px rgba(255,107,107,.22);}
+.event-card-emoji{font-size:38px;margin-bottom:10px;display:block;}
+.event-card-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--cream);line-height:1.2;margin-bottom:4px;}
+.event-card-price{font-size:11px;color:var(--mist);}
+.event-card-check{position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--coral);display:none;align-items:center;justify-content:center;font-size:9px;color:#fff;}
+.event-card.selected .event-card-check{display:flex;}
+
+/* Tipo section */
+.tipo-sec{margin-top:32px;display:none;}
+.tipo-sec.vis{display:block;}
+.tipo-back{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mist);cursor:pointer;margin-bottom:22px;background:none;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:color .2s;}
+.tipo-back:hover{color:var(--cream);}
+.tipo-ev-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.tipo-ev-emoji{font-size:28px;}
+.tipo-ev-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--cream);}
+.tipo-ev-sub{font-size:12px;color:var(--mist);font-weight:300;margin-top:1px;}
+
+/* Tipo grids */
+.tgrid{display:grid;gap:12px;}
+.tgrid.g1{grid-template-columns:1fr;max-width:520px;}
+.tgrid.g2{grid-template-columns:1fr 1fr;}
+.tgrid.g3{grid-template-columns:1fr 1fr 1fr;}
+@media(max-width:700px){.tgrid.g2,.tgrid.g3{grid-template-columns:1fr;}}
+
+.tcard{border-radius:18px;border:1.5px solid rgba(255,255,255,.08);padding:24px 20px;cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.4);}
+.tcard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,var(--tc) 0%,transparent 65%);opacity:0;transition:opacity .3s;}
+.tcard:hover::before{opacity:.07;}
+.tc-s{--tc:var(--coral);background:rgba(255,107,107,.03);}
+.tc-j{--tc:var(--gold);background:rgba(255,209,102,.03);}
+.tc-q{--tc:#a78bfa;background:rgba(167,139,250,.03);}
+.tc-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;font-family:'Plus Jakarta Sans',sans-serif;}
+.tt-s{background:rgba(255,107,107,.15);color:var(--coral);}
+.tt-j{background:rgba(255,209,102,.15);color:var(--gold);}
+.tt-q{background:rgba(167,139,250,.15);color:#a78bfa;}
+.tc-icon{font-size:38px;margin-bottom:14px;display:block;}
+.tc-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--cream);margin-bottom:8px;line-height:1.1;}
+.tc-desc{font-size:13px;color:#b8a8cc;line-height:1.65;font-weight:300;margin-bottom:16px;}
+.tc-feats{list-style:none;margin-bottom:18px;}
+.tc-feats li{font-size:11px;color:#666;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:8px;}
+.tc-feats li:last-child{border-bottom:none;}
+.tc-feats li::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--tc);flex-shrink:0;}
+.tc-footer{display:flex;align-items:flex-end;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);}
+.tc-price{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--cream);line-height:1;}
+.tc-price sup{font-size:17px;vertical-align:top;margin-top:7px;}
+.tc-price sub{font-size:11px;color:var(--mist);font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;margin-left:2px;}
+.tc-btns{display:flex;flex-direction:column;gap:6px;}
+.tc-buy{padding:10px 18px;border-radius:100px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:transform .2s;white-space:nowrap;}
+.tc-buy-s{background:var(--coral);}
+.tc-buy-j{background:var(--gold);color:var(--night);}
+.tc-buy-q{background:#a78bfa;}
+.tc-buy:hover{transform:translateY(-1px);}
+.tc-try{padding:8px 16px;border-radius:100px;background:transparent;color:var(--mist);font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tc-try:hover{border-color:var(--coral);color:var(--cream);}
+.solo-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:9px;font-weight:700;background:rgba(255,255,255,.06);color:#666;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:10px;}
+
+/* Boda tramos */
+.boda-tramos{margin-top:14px;}
+.bt-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#555;font-weight:700;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif;}
+.bt-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.07);margin-bottom:5px;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.03);}
+.bt-row:hover{border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.04);}
+.bt-row.sel{border-color:var(--gold);background:rgba(255,209,102,.08);}
+.bt-name{font-size:12px;color:#bbb;font-weight:500;}
+.bt-price{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--gold);}
+.boda-cta{display:flex;gap:8px;margin-top:14px;}
+.btn-boda-buy{flex:1;padding:12px;border-radius:100px;background:var(--gold);color:var(--night);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;border:none;cursor:pointer;transition:transform .2s;}
+.btn-boda-buy:hover{transform:translateY(-1px);}
+.btn-boda-try{flex:1;padding:12px;border-radius:100px;background:transparent;color:var(--mist);font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:all .2s;}
+.btn-boda-try:hover{border-color:var(--gold);color:var(--cream);}
+
+/* ══ PREVIEW PHONE SECTION ══ */
+.preview-sec{padding:80px 40px;background:var(--deeper);position:relative;overflow:hidden;}
+.preview-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:60px;align-items:center;}
+@media(max-width:900px){.preview-inner{grid-template-columns:1fr;}.phone-showcase{display:none;}}
+.preview-content{}
+.preview-list{list-style:none;margin-top:32px;}
+.preview-list li{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.preview-list li:last-child{border-bottom:none;}
+.pl-icon{width:40px;height:40px;border-radius:12px;background:rgba(255,107,107,.1);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px;}
+.pl-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:3px;}
+.pl-desc{font-size:13px;color:#b8a8cc;font-weight:300;line-height:1.6;}
+
+/* Phone showcase */
+.phone-showcase{display:flex;justify-content:center;align-items:center;}
+.phone-frame{width:240px;height:480px;border-radius:32px;background:#08040f;border:2px solid rgba(255,255,255,.12);box-shadow:0 32px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;}
+.phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:60px;height:4px;background:rgba(255,255,255,.08);border-radius:3px;z-index:10;}
+.phone-inner{position:absolute;inset:0;overflow:hidden;}
+
+/* Phone screens carousel */
+.pscreens{display:flex;width:300%;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.pscreen{width:33.33%;flex-shrink:0;padding:20px 16px 60px;background:#0f0820;}
+.pscreen-0{background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px;}
+.ps-welcome-emoji{font-size:48px;margin-bottom:14px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ps-welcome-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:4px;}
+.ps-welcome-sub{font-size:11px;color:var(--mist);margin-bottom:24px;}
+.ps-start-btn{padding:11px 28px;border-radius:100px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,107,.4);}
+.ps-reto-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--coral);font-weight:700;margin:28px 0 8px;font-family:'Plus Jakarta Sans',sans-serif;}
+.ps-reto-q{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--cream);line-height:1.2;margin-bottom:12px;}
+.ps-opt{padding:9px 12px;border-radius:9px;margin-bottom:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:11px;color:#ccc;display:block;width:100%;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;}
+.ps-opt.c{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.4);color:#4ade80;}
+.ps-rank-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--cream);text-align:center;margin:28px 0 12px;}
+.ps-rrow{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;margin-bottom:4px;background:rgba(255,255,255,.04);}
+.ps-rrow.me{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);}
+.ps-rpos{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:#333;width:16px;}
+.ps-rpos.g{color:var(--gold);}
+.ps-rname{flex:1;font-size:11px;color:#ccc;font-weight:600;}
+.ps-rpts{font-size:11px;color:var(--coral);font-weight:700;}
+/* Phone nav */
+.phone-nav-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(8,4,15,.92);backdrop-filter:blur(10px);padding:6px;display:flex;justify-content:space-around;border-top:1px solid rgba(255,255,255,.06);}
+.pnb{font-size:9px;color:#444;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px;font-family:'Plus Jakarta Sans',sans-serif;}
+.pnb .i{font-size:14px;}
+.pnb.on{color:var(--coral);}
+/* Progress inside phone */
+.phone-prog-bar{position:absolute;top:20px;left:12px;right:12px;display:flex;gap:3px;z-index:10;}
+.ppb{flex:1;height:2px;border-radius:100px;background:rgba(255,255,255,.1);}
+.ppb.d{background:var(--coral);}
+/* Phone dots carousel nav */
+.phone-carousel-dots{display:flex;gap:6px;justify-content:center;margin-top:14px;}
+.pcd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .2s;}
+.pcd.active{background:var(--coral);width:16px;border-radius:3px;}
+
+/* ══ RECUERDO SECTION ══ */
+.recuerdo-sec{padding:80px 40px;max-width:1100px;margin:0 auto;}
+.recuerdo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
+@media(max-width:700px){.recuerdo-grid{grid-template-columns:1fr;}}
+.rec-card{background:var(--deep);border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,.07);transition:transform .2s,box-shadow .2s;}
+.rec-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.3);}
+.rec-card-icon{font-size:28px;margin-bottom:12px;display:block;}
+.rec-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:6px;}
+.rec-card-desc{font-size:13px;color:#b8a8cc;font-weight:300;line-height:1.65;}
+.rec-card.featured{background:linear-gradient(135deg,rgba(255,107,107,.12),rgba(255,209,102,.06));border-color:rgba(255,107,107,.2);grid-column:span 2;}
+@media(max-width:700px){.rec-card.featured{grid-column:span 1;}}
+
+/* Email preview mini */
+.email-mini{background:linear-gradient(135deg,#1a0a2e,#2D1B4E);border-radius:16px;overflow:hidden;margin-top:40px;border:1px solid rgba(255,255,255,.08);}
+.em-header{padding:24px;background:rgba(255,107,107,.08);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px;}
+.em-dots{display:flex;gap:5px;}
+.em-dot{width:10px;height:10px;border-radius:50%;}
+.em-subject{font-size:12px;color:var(--mist);font-family:'Plus Jakarta Sans',sans-serif;}
+.em-subject strong{color:var(--cream);}
+.em-body{padding:24px;}
+.em-evento-emoji{font-size:40px;display:block;text-align:center;margin-bottom:10px;}
+.em-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--cream);text-align:center;margin-bottom:4px;}
+.em-date{font-size:11px;color:var(--mist);text-align:center;margin-bottom:20px;}
+.em-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.em-stat{background:rgba(255,255,255,.04);padding:12px 6px;text-align:center;}
+.em-stat-n{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--coral);line-height:1;}
+.em-stat-l{font-size:9px;color:#444;margin-top:2px;font-family:'Plus Jakarta Sans',sans-serif;}
+.em-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:16px;}
+.em-foto{border-radius:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;overflow:hidden;}
+.em-foto::before{content:'';position:absolute;inset:0;background:var(--pc);opacity:.2;}
+.em-cta-btn{display:block;width:100%;padding:12px;border-radius:10px;background:var(--coral);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;border:none;cursor:pointer;text-align:center;}
+
+/* ══ COMO FUNCIONA ══ */
+.how-sec{padding:80px 40px;background:var(--deeper);}
+.how-inner{max-width:1100px;margin:0 auto;}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;position:relative;}
+.how-steps::before{content:'';position:absolute;top:22px;left:36px;right:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,107,107,.25),rgba(255,209,102,.25),transparent);}
+.hstep{text-align:center;position:relative;}
+.hstep-dot{width:44px;height:44px;border-radius:50%;background:var(--night);border:1px solid rgba(255,107,107,.25);display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 14px;position:relative;z-index:1;}
+.hstep-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:6px;}
+.hstep-desc{font-size:12px;color:#b8a8cc;line-height:1.6;font-weight:300;}
+@media(max-width:700px){.how-steps{grid-template-columns:1fr;}.how-steps::before{display:none;}}
+
+/* ══ TESTIMONIOS ══ */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:40px;}
+.tcard-t{background:var(--deep);border-radius:16px;padding:26px 22px;border:1px solid rgba(255,255,255,.06);position:relative;}
+.tcard-t::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(255,107,107,.1);position:absolute;top:6px;left:18px;line-height:1;}
+.tcard-stars{color:var(--gold);font-size:11px;margin-bottom:4px;}
+.tcard-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:300;color:var(--cream);line-height:1.6;margin-bottom:18px;position:relative;z-index:1;}
+.tcard-author{display:flex;align-items:center;gap:10px;}
+.tcard-avatar{width:34px;height:34px;border-radius:50%;background:var(--coral);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.tcard-name{font-size:12px;font-weight:600;color:var(--cream);}
+.tcard-meta{font-size:11px;color:#9888ac;margin-top:1px;}
+
+/* ══ FAQ ══ */
+.faq-wrap{background:var(--deeper);}
+.faq-inner{max-width:1100px;margin:0 auto;padding:80px 40px;}
+.faq-cols{display:grid;grid-template-columns:1fr 2fr;gap:60px;margin-top:40px;}
+@media(max-width:900px){.faq-cols{grid-template-columns:1fr;gap:32px;}}
+.faq-sidebar p{font-size:13px;color:var(--mist);font-weight:300;line-height:1.7;margin-top:12px;}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07);}
+.faq-q{width:100%;padding:18px 0;background:none;border:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:16px;text-align:left;}
+.faq-q-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);line-height:1.2;}
+.faq-plus{font-size:20px;color:var(--coral);flex-shrink:0;transition:transform .3s;}
+.faq-item.open .faq-plus{transform:rotate(45deg);}
+.faq-a{font-size:13px;color:var(--mist);font-weight:300;line-height:1.75;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:18px;}
+@media(max-width:768px){.faq-inner{padding:56px 20px;}}
+
+/* ══ CTA FINAL ══ */
+.cta-sec{padding:100px 40px;text-align:center;position:relative;overflow:hidden;}
+.cta-orb{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,107,.1) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,6vw,84px);font-weight:300;color:var(--cream);line-height:.95;letter-spacing:-1px;position:relative;z-index:1;}
+.cta-title em{font-style:italic;color:var(--coral);}
+.cta-sub{font-size:14px;color:var(--mist);margin-top:18px;font-weight:300;position:relative;z-index:1;}
+.cta-btns{margin-top:36px;position:relative;z-index:1;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+@media(max-width:768px){.cta-sec{padding:72px 20px;}}
+
+/* ══ FOOTER ══ */
+.footer-wrap{border-top:1px solid rgba(255,255,255,.07);background:#100818;}
+.footer-inner{max-width:1100px;margin:0 auto;padding:48px 40px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+@media(max-width:900px){.footer-inner{grid-template-columns:1fr 1fr;gap:28px;}}
+@media(max-width:500px){.footer-inner{grid-template-columns:1fr;padding:32px 20px;}}
+.footer-tagline{font-size:12px;color:var(--mist);font-weight:300;line-height:1.7;margin-top:12px;max-width:200px;}
+.fcl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#444;margin-bottom:12px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;}
+.footer-col a{display:block;font-size:12px;color:var(--mist);text-decoration:none;margin-bottom:8px;font-weight:300;transition:color .2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{max-width:1100px;margin:0 auto;padding:18px 40px;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:11px;color:#333;}
+.footer-by{font-size:11px;color:#2a2a2a;}
+.footer-by a{color:rgba(255,107,107,.3);text-decoration:none;transition:color .2s;}
+.footer-by a:hover{color:var(--coral);}
+@media(max-width:768px){.footer-bottom{padding:16px 20px;}}
+
+/* ══ DEMO OVERLAY ══ */
+.demo-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,5,20,.92);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .35s;}
+.demo-overlay.open{opacity:1;pointer-events:all;}
+.demo-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:none;color:var(--mist);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.demo-close:hover{background:rgba(255,255,255,.15);color:var(--cream);}
+.demo-layout{display:grid;grid-template-columns:1fr 270px;gap:40px;width:100%;max-width:780px;align-items:start;}
+@media(max-width:700px){.demo-layout{grid-template-columns:1fr;max-width:320px;}.demo-left{display:none;}}
+.dstep{display:none;}
+.dstep.active{display:block;}
+.demo-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:10px;font-family:'Plus Jakarta Sans',sans-serif;}
+.demo-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--cream);line-height:1;margin-bottom:6px;}
+.demo-title em{font-style:italic;color:var(--coral);}
+.demo-sub{font-size:13px;color:var(--mist);font-weight:300;line-height:1.6;margin-bottom:20px;}
+.dprog{display:flex;gap:5px;margin-bottom:18px;}
+.dp{height:3px;border-radius:100px;background:rgba(255,255,255,.1);transition:all .3s;}
+.dp.a{background:var(--coral);}
+.dp.d{background:rgba(74,222,128,.5);}
+.dfield{margin-bottom:14px;}
+.dfield label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;font-weight:700;margin-bottom:6px;font-family:'Plus Jakarta Sans',sans-serif;}
+.dfield input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:var(--cream);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .2s;}
+.dfield input:focus{border-color:var(--coral);}
+.dfield input::placeholder{color:#333;}
+.pdrop{border:1.5px dashed rgba(255,255,255,.12);border-radius:12px;padding:20px 16px;text-align:center;cursor:pointer;transition:all .2s;}
+.pdrop:hover{border-color:var(--coral);}
+.pdrop.done{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.04);border-style:solid;}
+.dbtn{width:100%;padding:13px;border-radius:10px;background:var(--coral);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;margin-top:6px;}
+.dbtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,107,.4);}
+.dskip{display:block;text-align:center;margin-top:8px;font-size:11px;color:#444;cursor:pointer;transition:color .2s;}
+.dskip:hover{color:var(--mist);}
+.unlock-box{background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.2);border-radius:12px;padding:14px;margin-bottom:14px;}
+.unlock-box ul{list-style:none;}
+.unlock-box ul li{font-size:12px;color:var(--mist);padding:3px 0;display:flex;gap:7px;}
+.unlock-box ul li::before{content:'✦';color:var(--gold);font-size:9px;margin-top:3px;flex-shrink:0;}
+
+/* Demo phone */
+.dphone-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.dphone{width:230px;height:460px;border-radius:30px;background:#08040f;border:2px solid rgba(255,255,255,.12);box-shadow:0 28px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;flex-shrink:0;}
+.dphone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:56px;height:4px;background:rgba(255,255,255,.08);border-radius:3px;z-index:20;}
+.dphone-screen{position:absolute;inset:0;border-radius:28px;overflow:hidden;}
+.dps{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s;overflow-y:auto;}
+.dps::-webkit-scrollbar{display:none;}
+.dps.on{opacity:1;pointer-events:all;}
+.dps-0{background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 16px;}
+.dps-0 .big{font-size:48px;animation:float 3s ease-in-out infinite;margin-bottom:14px;}
+.dps-0 .ename{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:5px;line-height:1.1;}
+.dps-0 .efrom{font-size:11px;color:var(--mist);margin-bottom:22px;font-weight:300;}
+.dps-0 .sbtn{padding:11px 24px;border-radius:100px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,107,.4);font-family:'Plus Jakarta Sans',sans-serif;}
+.dps-1{background:#0f0820;padding:15px;}
+.dtag{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin:30px 0 7px;font-family:'Plus Jakarta Sans',sans-serif;}
+.dq{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--cream);line-height:1.2;margin-bottom:12px;}
+.dopt{padding:9px 11px;border-radius:9px;margin-bottom:5px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:11px;color:#ccc;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;display:block;width:100%;text-align:left;}
+.dopt.c{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.4);color:#4ade80;}
+.dopt.w{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3);color:#f87171;}
+.dps-2{background:#0f0820;padding:15px;}
+.dfotodrop{border:1.5px dashed rgba(255,255,255,.12);border-radius:10px;padding:20px 12px;text-align:center;cursor:pointer;transition:all .2s;margin-top:4px;}
+.dps-3{background:#0f0820;padding:12px;}
+.drrank-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--cream);text-align:center;margin:28px 0 12px;}
+.drrrow{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;margin-bottom:4px;background:rgba(255,255,255,.04);}
+.drrrow.me{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);}
+.drrpos{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:#333;width:16px;}
+.drrpos.g{color:var(--gold);}
+.drrname{flex:1;font-size:11px;color:#ccc;font-weight:600;}
+.drrpts{font-size:11px;color:var(--coral);font-weight:700;}
+.dps-4{background:#0f0820;padding:12px;}
+.dalb-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--cream);text-align:center;margin:28px 0 12px;}
+.dalb-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.dalb-photo{border-radius:7px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;overflow:hidden;}
+.dalb-photo::before{content:'';position:absolute;inset:0;background:var(--pc);opacity:.2;}
+.dalb-note{font-size:9px;color:var(--mist);text-align:center;margin-top:8px;font-style:italic;}
+.dalb-dl{display:block;width:100%;margin-top:8px;padding:9px;border-radius:9px;background:var(--coral);color:#fff;font-size:10px;font-weight:700;text-align:center;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.dphone-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(8,4,15,.92);backdrop-filter:blur(10px);padding:6px;display:flex;justify-content:space-around;border-top:1px solid rgba(255,255,255,.06);z-index:20;}
+.dpnb{font-size:9px;color:#444;cursor:pointer;transition:color .2s;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px;font-family:'Plus Jakarta Sans',sans-serif;}
+.dpnb .i{font-size:13px;}
+.dpnb.on{color:var(--coral);}
+.dphone-prog{position:absolute;top:20px;left:12px;right:12px;display:flex;gap:3px;z-index:10;}
+.dpp{flex:1;height:2px;border-radius:100px;background:rgba(255,255,255,.1);transition:background .3s;}
+.dpp.d{background:var(--coral);}
+.dpaywall{position:absolute;inset:0;z-index:100;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;background:linear-gradient(transparent 0%,rgba(8,4,15,.65) 25%,rgba(8,4,15,.98) 55%);opacity:0;pointer-events:none;transition:opacity .5s;}
+.dpaywall.on{opacity:1;pointer-events:all;}
+.dpw-card{width:calc(100% - 16px);background:linear-gradient(135deg,#1a0a2e,#2D1B4E);border-radius:16px;padding:14px 13px;border:1px solid rgba(255,209,102,.25);box-shadow:0 -16px 50px rgba(255,107,107,.1);}
+.dpw-rocket{font-size:22px;margin-bottom:4px;display:block;text-align:center;}
+.dpw-title{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--cream);text-align:center;margin-bottom:3px;line-height:1.2;}
+.dpw-sub{font-size:9px;color:var(--mist);text-align:center;margin-bottom:8px;line-height:1.5;}
+.dpw-feats{list-style:none;margin-bottom:9px;}
+.dpw-feats li{font-size:9px;color:#888;padding:1px 0;display:flex;gap:4px;}
+.dpw-feats li::before{content:'✦';color:var(--gold);font-size:7px;}
+.dpw-cta{width:100%;padding:9px;border-radius:100px;background:linear-gradient(135deg,var(--coral),#ff8e53);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;border:none;cursor:pointer;margin-bottom:5px;}
+.dpw-save{width:100%;padding:7px;border-radius:100px;background:rgba(255,255,255,.06);color:var(--mist);font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s;}
+.dpw-save:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SAVE MODAL */
+.save-modal{position:fixed;inset:0;z-index:600;background:rgba(10,5,20,.85);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.save-modal.open{opacity:1;pointer-events:all;}
+.scard{background:var(--deep);border-radius:20px;padding:36px 28px;max-width:380px;width:100%;border:1px solid rgba(255,255,255,.08);box-shadow:0 36px 70px rgba(0,0,0,.5);text-align:center;}
+.scard-emoji{font-size:40px;margin-bottom:12px;display:block;}
+.scard-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--cream);margin-bottom:7px;}
+.scard-sub{font-size:13px;color:var(--mist);font-weight:300;line-height:1.6;margin-bottom:20px;}
+.scard-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;color:var(--cream);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .2s;margin-bottom:10px;}
+.scard-input:focus{border-color:var(--gold);}
+.scard-input::placeholder{color:#333;}
+.scard-btn{width:100%;padding:13px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ffb938);color:var(--night);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;border:none;cursor:pointer;margin-bottom:8px;transition:transform .15s;}
+.scard-btn:hover{transform:translateY(-1px);}
+.scard-skip{font-size:11px;color:#444;cursor:pointer;transition:color .2s;}
+.scard-skip:hover{color:var(--mist);}
+
+/* Floating pill */
+.pill{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:99;background:var(--coral);color:#fff;padding:12px 24px;border-radius:100px;font-size:13px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 32px rgba(255,107,107,.5);opacity:0;pointer-events:none;transition:opacity .4s,transform .2s;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;}
+.pill.vis{opacity:1;pointer-events:all;}
+.pill:hover{transform:translateX(-50%) translateY(-2px);}
+</style>
+</head>
+<body>
+
+<button class="pill" id="pill" onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">Ver experiencias ↓</button>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">VIVL<span class="o">O</span></a>
+  <div class="nav-links">
+    <a href="#experiencias">Experiencias</a>
+    <a href="#recuerdo">El recuerdo</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#faq">Preguntas</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">Elegir experiencia</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-eyebrow">Vivlo · Experiencias phygital</div>
+  <h1 class="hero-title">Más que una<br>experiencia.
+    <em>Un recuerdo.</em>
+  </h1>
+  <p class="hero-tagline">Experiencias que se sienten, recuerdos que se quedan</p>
+  <div class="hero-actions">
+    <button class="btn-coral" onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">Elegir experiencia</button>
+    <button class="btn-ghost" onclick="document.getElementById('como').scrollIntoView({behavior:'smooth'})">¿Cómo funciona?</button>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>Descubrir</span></div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<hr>
+<div class="how-sec" id="como">
+  <div class="how-inner">
+    <div style="text-align:center">
+      <div class="eyebrow">El proceso</div>
+      <h2 class="h2">En 3 pasos, <em>listo</em></h2>
+    </div>
+    <div class="how-steps">
+      <div class="hstep">
+        <div class="hstep-dot">✨</div>
+        <div class="hstep-title">Prueba gratis</div>
+        <div class="hstep-desc">Elige el evento y el tipo. Crea una demo en 2 minutos con el nombre del protagonista. Ve cómo queda antes de pagar.</div>
+      </div>
+      <div class="hstep">
+        <div class="hstep-dot">🛒</div>
+        <div class="hstep-title">Compra y personaliza</div>
+        <div class="hstep-desc">Configuras las paradas o retos, el mensaje personal y los detalles. Como un puzzle — rápido e intuitivo.</div>
+      </div>
+      <div class="hstep">
+        <div class="hstep-dot">📩</div>
+        <div class="hstep-title">Comparte y vive</div>
+        <div class="hstep-desc">Mandas el link. El grupo vive la experiencia y al terminar tú recibes el recuerdo completo por email.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SELECTOR DE EXPERIENCIAS -->
+<hr>
+<div class="selector-sec" id="experiencias">
+  <!-- Steps -->
+  <div class="steps-bar">
+    <div class="si act" id="si1"><div class="si-n act" id="sn1">1</div><div class="si-l">Elige el evento</div></div>
+    <div class="si-line"></div>
+    <div class="si" id="si2"><div class="si-n idl" id="sn2">2</div><div class="si-l">Tipo de experiencia</div></div>
+    <div class="si-line"></div>
+    <div class="si" id="si3"><div class="si-n idl" id="sn3">3</div><div class="si-l">Prueba o regala</div></div>
+  </div>
+
+  <!-- Step 1 -->
+  <div id="step1">
+    <div class="eyebrow">Paso 1</div>
+    <h2 class="h2">¿Cuál es la <em>ocasión</em>?</h2>
+    <p class="sub" style="margin-bottom:28px">Selecciona el evento para ver las experiencias disponibles.</p>
+    <div class="events-grid">
+      <div class="event-card" onclick="selEvt(this,'💑','Cita Romántica','sorpresa','25')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">💑</span>
+        <div class="event-card-name">Cita Romántica</div>
+        <div class="event-card-price">desde 25€</div>
+      </div>
+      <div class="event-card" onclick="selEvt(this,'🎂','Cumpleaños','ambos','25')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">🎂</span>
+        <div class="event-card-name">Cumpleaños</div>
+        <div class="event-card-price">desde 25€</div>
+      </div>
+      <div class="event-card" onclick="selEvt(this,'💍','Despedida Soltera','tres','25')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">💍</span>
+        <div class="event-card-name">Despedida Soltera</div>
+        <div class="event-card-price">desde 25€</div>
+      </div>
+      <div class="event-card" onclick="selEvt(this,'🤵','Despedida Soltero','tres','25')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">🤵</span>
+        <div class="event-card-name">Despedida Soltero</div>
+        <div class="event-card-price">desde 25€</div>
+      </div>
+      <div class="event-card" onclick="selEvt(this,'👶','Bautizo · Comunión','juego','95')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">👶</span>
+        <div class="event-card-name">Bautizo · Comunión</div>
+        <div class="event-card-price">desde 95€</div>
+      </div>
+      <div class="event-card" onclick="selEvt(this,'👰','Boda','boda','155')">
+        <span class="event-card-check">✓</span>
+        <span class="event-card-emoji">👰</span>
+        <div class="event-card-name">Boda</div>
+        <div class="event-card-price">desde 155€</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="tipo-sec" id="step2">
+    <button class="tipo-back" onclick="goStep1()">← Cambiar evento</button>
+    <div class="tipo-ev-row">
+      <span class="tipo-ev-emoji" id="tEvEmoji">🎂</span>
+      <div>
+        <div class="tipo-ev-name" id="tEvName">Cumpleaños</div>
+        <div class="tipo-ev-sub" id="tEvSub">Elige el tipo de experiencia</div>
+      </div>
+    </div>
+
+    <!-- DOS (cumpleaños) -->
+    <div class="tgrid g2" id="g2" style="display:none">
+      <div class="tcard tc-s">
+        <div class="tc-tag tt-s">🎁 Sorpresa</div>
+        <span class="tc-icon">🗺</span>
+        <div class="tc-title">Recorrido sorpresa</div>
+        <div class="tc-desc">El protagonista no sabe adónde va. Va descubriendo paradas con pistas y mensajes personales.</div>
+        <ul class="tc-feats">
+          <li>Hasta 5 paradas con pistas</li>
+          <li>Mensajes personalizados en cada parada</li>
+          <li>El protagonista lo descubre en directo</li>
+          <li>Recuerdo con fotos, audios y textos</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup>25<sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-s" onclick="openDemo('sorpresa','🎂','Cumpleaños','25')">Regalar</button>
+            <button class="tc-try" onclick="openDemo('sorpresa','🎂','Cumpleaños','25')">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+      <div class="tcard tc-j">
+        <div class="tc-tag tt-j">🎮 Quiz en grupo</div>
+        <span class="tc-icon">🏆</span>
+        <div class="tc-title">Quiz y retos en grupo</div>
+        <div class="tc-desc">Todos participan a la vez. Trivial del protagonista, retos fotográficos y ranking en tiempo real.</div>
+        <ul class="tc-feats">
+          <li>Trivial personalizado sobre el festejado</li>
+          <li>Retos fotográficos y misiones</li>
+          <li>Ranking en tiempo real · hasta 30 personas</li>
+          <li>Recuerdo con fotos, audios y textos</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup>35<sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-j" onclick="openDemo('juego','🎂','Cumpleaños','35')">Regalar</button>
+            <button class="tc-try" onclick="openDemo('juego','🎂','Cumpleaños','35')">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRES (despedidas) -->
+    <div class="tgrid g3" id="g3" style="display:none">
+      <div class="tcard tc-s">
+        <div class="tc-tag tt-s">🎁 Sorpresa</div>
+        <span class="tc-icon">🗺</span>
+        <div class="tc-title">Recorrido sorpresa</div>
+        <div class="tc-desc">La novia/novio no sabe adónde va. El grupo la/le acompaña y va descubriendo las paradas.</div>
+        <ul class="tc-feats">
+          <li>Hasta 5 paradas con pistas</li>
+          <li>Misiones y mensajes en cada parada</li>
+          <li>Recuerdo completo al final</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup><span id="ps3">65</span><sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-s" id="bS3" onclick="openDemo('sorpresa',cE,cN,document.getElementById('ps3').textContent)">Regalar</button>
+            <button class="tc-try" onclick="openDemo('sorpresa',cE,cN,document.getElementById('ps3').textContent)">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+      <div class="tcard tc-j">
+        <div class="tc-tag tt-j">🎮 Quiz en grupo</div>
+        <span class="tc-icon">🏆</span>
+        <div class="tc-title">Quiz y retos en grupo</div>
+        <div class="tc-desc">Todos juegan a la vez. Trivial, retos fotográficos y el grupo decide quién conoce más a la novia/novio.</div>
+        <ul class="tc-feats">
+          <li>Trivial y retos para el grupo</li>
+          <li>Ranking en tiempo real</li>
+          <li>Recuerdo completo al final</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup><span id="pj3">65</span><sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-j" onclick="openDemo('juego',cE,cN,document.getElementById('pj3').textContent)">Regalar</button>
+            <button class="tc-try" onclick="openDemo('juego',cE,cN,document.getElementById('pj3').textContent)">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+      <div class="tcard tc-q">
+        <div class="tc-tag tt-q">❓ Quiz · ¿Cuánto la/lo conoces?</div>
+        <span class="tc-icon">🧠</span>
+        <div class="tc-title">¿Cuánto conoces<br>a la novia/novio?</div>
+        <div class="tc-desc">Gymkana interactiva donde el grupo demuestra cuánto sabe sobre la protagonista. Preguntas que ella respondió en secreto antes.</div>
+        <ul class="tc-feats">
+          <li>Preguntas secretas respondidas por ella/él</li>
+          <li>El grupo adivina, ella/él revela</li>
+          <li>Ranking de quién la/lo conoce más</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup>25<sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-q" onclick="openDemo('quiz',cE,cN,'25')">Regalar</button>
+            <button class="tc-try" onclick="openDemo('quiz',cE,cN,'25')">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLO SORPRESA (cita) -->
+    <div class="tgrid g1" id="gS" style="display:none">
+      <div class="tcard tc-s">
+        <div class="solo-tag">Experiencia disponible</div>
+        <div class="tc-tag tt-s">🎁 Sorpresa</div>
+        <span class="tc-icon">🗺</span>
+        <div class="tc-title">Recorrido sorpresa</div>
+        <div class="tc-desc">Una ruta íntima con pistas y mensajes personales. Para los dos solos, sin prisa. Cada parada revela algo especial.</div>
+        <ul class="tc-feats">
+          <li>Hasta 5 paradas por la ciudad</li>
+          <li>Pistas y mensajes personalizados</li>
+          <li>Sorpresa final desbloqueable</li>
+          <li>Álbum privado · solo vosotros dos</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup>25<sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-s" onclick="openDemo('sorpresa','💑','Cita Romántica','25')">Regalar</button>
+            <button class="tc-try" onclick="openDemo('sorpresa','💑','Cita Romántica','25')">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLO JUEGO (bautizo) -->
+    <div class="tgrid g1" id="gJ" style="display:none">
+      <div class="tcard tc-j">
+        <div class="solo-tag">Experiencia disponible</div>
+        <div class="tc-tag tt-j">🎮 Quiz en grupo</div>
+        <span class="tc-icon">🏆</span>
+        <div class="tc-title">Quiz y retos en grupo</div>
+        <div class="tc-desc" id="jDesc">Historia del protagonista, trivial para todos y recuerdo colectivo automático.</div>
+        <ul class="tc-feats">
+          <li id="jFeat">Historia interactiva del protagonista</li>
+          <li>Trivial y retos para todas las edades</li>
+          <li>Ranking en tiempo real</li>
+          <li>Recuerdo completo al final</li>
+        </ul>
+        <div class="tc-footer">
+          <div class="tc-price"><sup>€</sup><span id="pJ">95</span><sub>/24h</sub></div>
+          <div class="tc-btns">
+            <button class="tc-buy tc-buy-j" onclick="openDemo('juego',cE,cN,document.getElementById('pJ').textContent)">Regalar</button>
+            <button class="tc-try" onclick="openDemo('juego',cE,cN,document.getElementById('pJ').textContent)">✦ Probar gratis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODA -->
+    <div id="gB" style="display:none;max-width:520px">
+      <div class="tcard tc-j">
+        <div class="solo-tag">Experiencia disponible</div>
+        <div class="tc-tag tt-j">🎮 Quiz en grupo</div>
+        <span class="tc-icon">💍</span>
+        <div class="tc-title">Quiz y retos en grupo</div>
+        <div class="tc-desc">Historia de la pareja, trivial para todos los invitados, ranking de mesas y recuerdo colectivo.</div>
+        <ul class="tc-feats">
+          <li>Historia de la pareja interactiva</li>
+          <li>Trivial y retos para todos los invitados</li>
+          <li>Ranking de mesas en tiempo real</li>
+          <li>Recuerdo colectivo al terminar</li>
+        </ul>
+        <div class="boda-tramos">
+          <div class="bt-label">Elige el número de invitados</div>
+          <div class="bt-row sel" onclick="selBoda(this,'155')"><span class="bt-name">Hasta 50 invitados</span><span class="bt-price">155€</span></div>
+          <div class="bt-row" onclick="selBoda(this,'215')"><span class="bt-name">De 50 a 100 invitados</span><span class="bt-price">215€</span></div>
+          <div class="bt-row" onclick="selBoda(this,'275')"><span class="bt-name">De 100 a 150 invitados</span><span class="bt-price">275€</span></div>
+          <div class="bt-row" onclick="selBoda(this,'355')"><span class="bt-name">De 150 a 200 invitados</span><span class="bt-price">355€</span></div>
+          <div class="bt-row" onclick="selBoda(this,'495')"><span class="bt-name">Más de 200 invitados</span><span class="bt-price">495€</span></div>
+        </div>
+        <div class="boda-cta">
+          <button class="btn-boda-buy" onclick="openDemo('juego','👰','Boda',bodaP)">Regalar — <span id="bodaBtn">155</span>€</button>
+          <button class="btn-boda-try" onclick="openDemo('juego','👰','Boda',bodaP)">✦ Probar gratis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW PHONE SECTION -->
+<hr>
+<div class="preview-sec">
+  <div class="preview-inner">
+    <div class="preview-content">
+      <div class="eyebrow">La experiencia por dentro</div>
+      <h2 class="h2">Retos que<br><em>enganchan</em></h2>
+      <ul class="preview-list">
+        <li>
+          <div class="pl-icon">🧠</div>
+          <div>
+            <div class="pl-title">Trivial personalizado</div>
+            <div class="pl-desc">Preguntas sobre el protagonista que solo el grupo íntimo puede responder. Se van desbloqueando una a una.</div>
+          </div>
+        </li>
+        <li>
+          <div class="pl-icon" style="background:rgba(139,92,246,.1)">📸</div>
+          <div>
+            <div class="pl-title">Retos fotográficos y de vídeo</div>
+            <div class="pl-desc">Recrear fotos, misiones callejeras, pirámides humanas. Todo se guarda para el recuerdo final.</div>
+          </div>
+        </li>
+        <li>
+          <div class="pl-icon" style="background:rgba(255,209,102,.1)">🗳️</div>
+          <div>
+            <div class="pl-title">Votaciones y misiones</div>
+            <div class="pl-desc">¿Quién llorará primero en la boda? Misiones para completar en grupo. Resultados en tiempo real.</div>
+          </div>
+        </li>
+        <li>
+          <div class="pl-icon" style="background:rgba(6,182,212,.1)">🏆</div>
+          <div>
+            <div class="pl-title">Ranking en tiempo real</div>
+            <div class="pl-desc">Cada reto suma puntos. El ranking se actualiza al momento. La competición es parte de la diversión.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Phone showcase carousel -->
+    <div class="phone-showcase">
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-inner">
+            <div class="phone-prog-bar" id="showProg">
+              <div class="ppb d"></div><div class="ppb d"></div><div class="ppb"></div><div class="ppb"></div>
+            </div>
+            <div class="pscreens" id="pscreens">
+              <!-- Screen 0: Welcome -->
+              <div class="pscreen pscreen-0">
+                <span class="ps-welcome-emoji">🎂</span>
+                <div class="ps-welcome-title">Cumpleaños de Sara</div>
+                <div class="ps-welcome-sub">Un regalo de Lucía · 24h</div>
+                <button class="ps-start-btn" onclick="showPhoneScreen(1)">✨ Comenzar</button>
+              </div>
+              <!-- Screen 1: Trivial -->
+              <div class="pscreen" style="background:#0f0820;padding:16px 14px;">
+                <div class="ps-reto-tag" style="color:var(--coral)">Trivial de recuerdos</div>
+                <div class="ps-reto-q">¿En qué ciudad vivió Sara su primer año fuera de casa?</div>
+                <button class="ps-opt" onclick="this.className='ps-opt w';this.parentNode.children[3].className='ps-opt c'">Madrid</button>
+                <button class="ps-opt" onclick="showPhoneScreen(2)" id="corrOpt">Salamanca ✓</button>
+                <button class="ps-opt" onclick="this.className='ps-opt w'">Valencia</button>
+                <button class="ps-opt" onclick="this.className='ps-opt w'">Sevilla</button>
+              </div>
+              <!-- Screen 2: Ranking -->
+              <div class="pscreen" style="background:#0f0820;padding:12px 14px;">
+                <div class="ps-rank-title">🏆 Ranking</div>
+                <div class="ps-rrow"><div class="ps-rpos g">1</div><div style="font-size:15px">😎</div><div class="ps-rname">Javi</div><div class="ps-rpts">340</div></div>
+                <div class="ps-rrow me"><div class="ps-rpos g">2</div><div style="font-size:15px">🎯</div><div class="ps-rname">Tú</div><div class="ps-rpts">280</div></div>
+                <div class="ps-rrow"><div class="ps-rpos">3</div><div style="font-size:15px">🎉</div><div class="ps-rname">María</div><div class="ps-rpts">210</div></div>
+                <div class="ps-rrow"><div class="ps-rpos">4</div><div style="font-size:15px">😂</div><div class="ps-rname">Sara</div><div class="ps-rpts">90</div></div>
+              </div>
+            </div>
+            <div class="phone-nav-bar">
+              <div class="pnb on" onclick="showPhoneScreen(0)"><span class="i">🏠</span><span>Inicio</span></div>
+              <div class="pnb" onclick="showPhoneScreen(1)"><span class="i">🎯</span><span>Retos</span></div>
+              <div class="pnb" onclick="showPhoneScreen(2)"><span class="i">🏆</span><span>Ranking</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-carousel-dots">
+          <div class="pcd active" onclick="showPhoneScreen(0)"></div>
+          <div class="pcd" onclick="showPhoneScreen(1)"></div>
+          <div class="pcd" onclick="showPhoneScreen(2)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECUERDO SECTION -->
+<hr>
+<div class="recuerdo-sec" id="recuerdo">
+  <div class="eyebrow">El recuerdo</div>
+  <h2 class="h2">Todo lo que vivisteis,<br><em>guardado para siempre</em></h2>
+  <p class="sub">Fotos, audios, vídeos y notas escritas durante la experiencia. Al terminar, el organizador recibe un email con todo recopilado.</p>
+
+  <div class="recuerdo-grid">
+    <div class="rec-card">
+      <span class="rec-card-icon">📷</span>
+      <div class="rec-card-title">Fotos del grupo</div>
+      <div class="rec-card-desc">En cada reto fotográfico, el grupo sube la foto directamente desde la experiencia. Se guardan automáticamente.</div>
+    </div>
+    <div class="rec-card">
+      <span class="rec-card-icon">🎙</span>
+      <div class="rec-card-title">Notas de voz</div>
+      <div class="rec-card-desc">Graba un mensaje de voz en cualquier momento. El audio queda guardado con el nombre de quien lo grabó.</div>
+    </div>
+    <div class="rec-card">
+      <span class="rec-card-icon">🎬</span>
+      <div class="rec-card-title">Vídeos cortos</div>
+      <div class="rec-card-desc">Clips de hasta 30 segundos. La recreación de la foto, el brindis, el momento que nadie esperaba.</div>
+    </div>
+    <div class="rec-card">
+      <span class="rec-card-icon">✍️</span>
+      <div class="rec-card-title">Notas escritas</div>
+      <div class="rec-card-desc">Recuerdos escritos, mensajes para la protagonista, el deseo de cumpleaños. Con el nombre de quien lo escribió.</div>
+    </div>
+    <div class="rec-card featured">
+      <span class="rec-card-icon">📩</span>
+      <div class="rec-card-title">El email del recuerdo</div>
+      <div class="rec-card-desc">Al terminar las 24h, el organizador recibe un email con todo: fotos en galería, audios reproducibles, vídeos, textos y el ranking final. Un recuerdo permanente para entregar a la protagonista. Disponible para descargar durante 7 días.</div>
+    </div>
+  </div>
+
+  <!-- Email mini preview -->
+  <div class="email-mini">
+    <div class="em-header">
+      <div class="em-dots">
+        <div class="em-dot" style="background:#ff5f57"></div>
+        <div class="em-dot" style="background:#febc2e"></div>
+        <div class="em-dot" style="background:#28c840"></div>
+      </div>
+      <div class="em-subject">Asunto: <strong>✨ El recuerdo del cumpleaños de Sara ya está listo</strong></div>
+    </div>
+    <div class="em-body">
+      <span class="em-evento-emoji">🎂</span>
+      <div class="em-title">El recuerdo de Sara</div>
+      <div class="em-date">Cumpleaños · 18 de julio de 2026 · Experiencia completada</div>
+      <div class="em-stats">
+        <div class="em-stat"><div class="em-stat-n">6</div><div class="em-stat-l">Fotos</div></div>
+        <div class="em-stat"><div class="em-stat-n">3</div><div class="em-stat-l">Audios</div></div>
+        <div class="em-stat"><div class="em-stat-n">2</div><div class="em-stat-l">Vídeos</div></div>
+        <div class="em-stat"><div class="em-stat-n">4</div><div class="em-stat-l">Notas</div></div>
+      </div>
+      <div class="em-fotos">
+        <div class="em-foto" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="em-foto" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=200&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="em-foto" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=200&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="em-foto" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=200&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;"></div>
+      </div>
+      <button class="em-cta-btn">⬇ Descargar recuerdo completo</button>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<hr>
+<div class="sec">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="eyebrow">Lo dicen ellas</div>
+    <h2 class="h2">El mejor regalo<br>que <em>dieron</em></h2>
+  </div>
+
+  <div class="test-grid">
+    <div class="tcard-t">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">Organicé la despedida de mi hermana sin saber qué hacer y esto fue increíble. Todos fliparon con los retos y ella lloró al final.</div>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div><div class="tcard-name">Marta G.</div><div class="tcard-meta">Despedida Sorpresa · Barcelona</div></div>
+      </div>
+    </div>
+    <div class="tcard-t">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">Lo regalé para el cumpleaños de mi padre. Cuando vio las preguntas y las fotos de toda su vida… no tenía palabras.</div>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div><div class="tcard-name">Jordi M.</div><div class="tcard-meta">Cumpleaños Quiz · Vitoria</div></div>
+      </div>
+    </div>
+    <div class="tcard-t">
+      <div class="tcard-stars">★★★★★</div>
+      <div class="tcard-text">Lo usamos en la boda y fue el momento más comentado de la noche. Los invitados aún nos preguntan cómo se llama la app.</div>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="overflow:hidden;padding:0"><img src="https://images.unsplash.com/photo-1522556189639-b150ed9c4330?w=80&q=80&fit=crop&crop=face" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div><div class="tcard-name">Ana & Rubén</div><div class="tcard-meta">Boda · Valencia</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- FAQ -->
+<hr>
+<div class="faq-wrap" id="faq">
+  <div class="faq-inner">
+    <div class="faq-cols">
+      <div>
+        <div class="eyebrow">Preguntas</div>
+        <h2 class="h2">Todo lo que<br><em>necesitas<br>saber</em></h2>
+        <p class="faq-sidebar p">Si tienes alguna duda, escríbenos y te contestamos en menos de una hora.</p>
+        <button class="btn-coral" style="margin-top:22px;font-size:12px;padding:10px 22px">Contactar</button>
+      </div>
+      <div>
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuál es la diferencia entre Sorpresa y Quiz en grupo?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">En la Sorpresa, el protagonista no sabe adónde va — sigue pistas y va descubriendo paradas. En el Quiz en grupo, todos participan a la vez con trivial, retos y ranking en tiempo real.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Necesito descargar alguna app?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">No. Todo funciona desde el navegador del móvil. Sin descargas, sin registro, sin contraseñas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuándo empieza el contador de 24 horas?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Cuando el destinatario pulsa "Comenzar" por primera vez. Puedes comprar hoy y mandarlo cuando quieras.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cómo funciona el recuerdo final?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Durante la experiencia el grupo puede subir fotos, grabar audios, vídeos y escribir notas. Al terminar las 24h, el organizador recibe un email con todo recopilado. El recuerdo está disponible para descargar durante 7 días.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Puedo probar antes de pagar?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Sí. Pulsa "Probar gratis" en cualquier experiencia. En 2 minutos ves cómo queda en el móvil. Si te gusta, compras y desbloqueas todo.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">¿Cuántas personas pueden participar?</span><span class="faq-plus">+</span></button>
+          <div class="faq-a">Los quiz en grupo admiten hasta 30 personas. La Boda tiene pricing por tramos de invitados. La Cita Romántica está diseñada para dos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<hr>
+<div class="cta-sec">
+  <div class="cta-orb"></div>
+  <h2 class="cta-title">Hay un momento<br>que alguien<br><em>espera vivir</em></h2>
+  <p class="cta-sub">Dale la experiencia que merece. Pruébalo gratis en 2 minutos.</p>
+  <div class="cta-btns">
+    <button class="btn-coral" style="font-size:15px;padding:15px 40px" onclick="document.getElementById('experiencias').scrollIntoView({behavior:'smooth'})">Elegir experiencia</button>
+    <button class="btn-ghost" style="font-size:14px;padding:15px 28px">¿Tienes dudas? Escríbenos</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-wrap">
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="font-size:20px">VIVL<span class="o">O</span></div>
+      <p class="footer-tagline">Experiencias que se sienten, recuerdos que se quedan.</p>
+    </div>
+    <div class="footer-col">
+      <div class="fcl">Eventos</div>
+      <a href="#">Cita Romántica</a><a href="#">Cumpleaños</a>
+      <a href="#">Despedida Soltera</a><a href="#">Despedida Soltero</a>
+      <a href="#">Bautizo · Comunión</a><a href="#">Boda</a>
+    </div>
+    <div class="footer-col">
+      <div class="fcl">Experiencias</div>
+      <a href="#">Recorrido Sorpresa</a>
+      <a href="#">Quiz en grupo</a>
+      <a href="#">¿Cuánto la/lo conoces?</a>
+    </div>
+    <div class="footer-col">
+      <div class="fcl">Empresa</div>
+      <a href="#">Cómo funciona</a>
+      <a href="#">Preguntas frecuentes</a>
+      <a href="#">Contacto</a>
+      <a href="#">Términos</a><a href="#">Privacidad</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Vivlo · Todos los derechos reservados</div>
+    <div class="footer-by">Tecnología by <a href="#">Laphygital</a></div>
+  </div>
+</div>
+
+<!-- DEMO OVERLAY -->
+<div class="demo-overlay" id="demoOverlay">
+  <button class="demo-close" onclick="closeDemo()">✕</button>
+  <div class="demo-layout">
+    <div class="demo-left">
+      <div class="dstep active" id="ds1">
+        <div class="dprog"><div class="dp a" style="width:40px"></div><div class="dp" style="width:16px"></div><div class="dp" style="width:16px"></div></div>
+        <div class="demo-eyebrow">Paso 1 de 3 · Prueba gratis</div>
+        <div class="demo-title">¿Cómo se llama<br>el <em>protagonista</em>?</div>
+        <div class="demo-sub">Solo su nombre — lo personalizamos en tiempo real.</div>
+        <div class="dfield"><label>Nombre</label><input id="dName" type="text" placeholder="Ej: Sara, Claudia, Rober..." oninput="updName(this.value)"></div>
+        <button class="dbtn" onclick="goDs(2)">Siguiente →</button>
+        <span class="dskip" onclick="goDs(2)">Saltar</span>
+      </div>
+      <div class="dstep" id="ds2">
+        <div class="dprog"><div class="dp d" style="width:16px"></div><div class="dp a" style="width:40px"></div><div class="dp" style="width:16px"></div></div>
+        <div class="demo-eyebrow">Paso 2 de 3 · Prueba gratis</div>
+        <div class="demo-title">Una pregunta<br><em>comprometedora</em></div>
+        <div class="demo-sub">Aparecerá en el trivial. El grupo tendrá que adivinar.</div>
+        <div class="dfield"><label>La pregunta</label><input id="dQ" type="text" placeholder="¿Cuál es su mayor vicio?" oninput="updQ(this.value)"></div>
+        <div class="dfield"><label>La respuesta correcta</label><input id="dA" type="text" placeholder="Ej: El café con leche a las 11" oninput="updA(this.value)"></div>
+        <button class="dbtn" onclick="goDs(3)">Siguiente →</button>
+        <span class="dskip" onclick="goDs(3)">Saltar</span>
+      </div>
+      <div class="dstep" id="ds3">
+        <div class="dprog"><div class="dp d" style="width:16px"></div><div class="dp d" style="width:16px"></div><div class="dp a" style="width:40px"></div></div>
+        <div class="demo-eyebrow">Paso 3 de 3 · Prueba gratis</div>
+        <div class="demo-title">Una foto<br>del <em>protagonista</em></div>
+        <div class="demo-sub">El grupo tendrá que recrearla. El momento más divertido.</div>
+        <div class="pdrop" id="pDrop" onclick="upPhoto()">
+          <div style="font-size:28px;margin-bottom:7px">📷</div>
+          <p><strong>Subir una foto</strong><br><span style="font-size:11px;color:#555">JPG o PNG · Máx. 5MB</span></p>
+        </div>
+        <button class="dbtn" onclick="goDs(4)">Ver mi demo →</button>
+        <span class="dskip" onclick="goDs(4)">Saltar y ver</span>
+      </div>
+      <div class="dstep" id="ds4">
+        <div class="dprog"><div class="dp d" style="width:16px"></div><div class="dp d" style="width:16px"></div><div class="dp d" style="width:16px"></div></div>
+        <div class="demo-eyebrow">✓ Demo lista</div>
+        <div class="demo-title"><em>¡Así de bonito</em><br>queda!</div>
+        <div class="demo-sub">Esto es solo el principio. Al comprar desbloqueas todo.</div>
+        <div class="unlock-box">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif">Al comprar desbloqueas</div>
+          <ul>
+            <li>Hasta 5 paradas / 8 retos completos</li>
+            <li>Ranking en tiempo real</li>
+            <li>Recuerdo: fotos, audios y vídeos</li>
+            <li>Email del recuerdo al terminar</li>
+          </ul>
+        </div>
+        <button class="dbtn" onclick="showDPaywall()">Comprar y activar — <span id="dBtnPrice">35</span>€</button>
+        <span class="dskip" onclick="openSaveModal()">💾 Guardar progreso por email</span>
+      </div>
+    </div>
+
+    <!-- Demo phone -->
+    <div class="dphone-wrap">
+      <div class="dphone">
+        <div class="dphone-notch"></div>
+        <div class="dphone-screen">
+          <div class="dphone-prog" id="dphProg"><div class="dpp d"></div><div class="dpp"></div><div class="dpp"></div><div class="dpp"></div></div>
+          <div class="dps dps-0 on" id="dps0">
+            <div class="big" id="dEmoji">🎂</div>
+            <div class="ename" id="dEvent">Cumpleaños de <span id="dName2">Sara</span></div>
+            <div class="efrom">Un regalo de Lucía</div>
+            <button class="sbtn" onclick="dPhoneGo(1)" style="padding:10px 24px;border-radius:100px;background:var(--coral);color:#fff;font-size:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,107,.4);font-family:'Plus Jakarta Sans',sans-serif">✨ Comenzar</button>
+          </div>
+          <div class="dps dps-1" id="dps1">
+            <div class="dtag" style="color:var(--coral)">Trivial de recuerdos</div>
+            <div class="dq" id="dPhQ">¿Cuál es el mayor vicio de Sara?</div>
+            <button class="dopt" onclick="dPick(this,false)">El móvil por las noches</button>
+            <button class="dopt" id="dCO" onclick="dPick(this,true)">El café con leche a las 11</button>
+            <button class="dopt" onclick="dPick(this,false)">Ver series de madrugada</button>
+            <button class="dopt" onclick="dPick(this,false)">Comprar ropa online</button>
+          </div>
+          <div class="dps dps-2" id="dps2">
+            <div class="dtag" style="color:#8b5cf6">Reto fotográfico</div>
+            <div class="dq">Recread esta foto exactamente igual</div>
+            <div class="dfotodrop" id="dFDrop" onclick="dConfFoto()">
+              <div style="font-size:26px;margin-bottom:5px">📸</div>
+              <p style="font-size:10px;color:#555">La foto del protagonista aparece aquí.</p>
+            </div>
+          </div>
+          <div class="dps dps-3" id="dps3">
+            <div class="drrank-title">🏆 Ranking</div>
+            <div class="drrrow"><div class="drrpos g">1</div><div style="font-size:15px">😎</div><div class="drrname">Javi</div><div class="drrpts">340</div></div>
+            <div class="drrrow me"><div class="drrpos g">2</div><div style="font-size:15px">🎯</div><div class="drrname">Tú</div><div class="drrpts">280</div></div>
+            <div class="drrrow"><div class="drrpos">3</div><div style="font-size:15px">🎉</div><div class="drrname">María</div><div class="drrpts">210</div></div>
+            <div class="drrrow"><div class="drrpos">4</div><div style="font-size:15px">😂</div><div class="drrname" id="dRankName">Sara</div><div class="drrpts">90</div></div>
+          </div>
+          <div class="dps dps-4" id="dps4">
+            <div class="dalb-title">📸 Recuerdo</div>
+            <div class="dalb-grid">
+              <div class="dalb-photo" style="--pc:rgba(255,107,107,1)">🤣</div>
+              <div class="dalb-photo" style="--pc:rgba(217,70,239,1)">🥂</div>
+              <div class="dalb-photo" style="--pc:rgba(255,209,102,1)">🎉</div>
+              <div class="dalb-photo" style="--pc:rgba(34,197,94,1)">📸</div>
+            </div>
+            <div class="dalb-note">⏳ Email del recuerdo en camino</div>
+            <button class="dalb-dl" onclick="showDPaywall()">⬇ Descargar recuerdo</button>
+          </div>
+          <div class="dphone-nav">
+            <div class="dpnb on" onclick="dPhoneGo(0)"><span class="i">🏠</span><span>Inicio</span></div>
+            <div class="dpnb" onclick="dPhoneGo(1)"><span class="i">🎯</span><span>Retos</span></div>
+            <div class="dpnb" onclick="dPhoneGo(3)"><span class="i">🏆</span><span>Ranking</span></div>
+            <div class="dpnb" onclick="dPhoneGo(4)"><span class="i">📸</span><span>Recuerdo</span></div>
+          </div>
+          <div class="dpaywall" id="dpaywall">
+            <div class="dpw-card">
+              <span class="dpw-rocket">🚀</span>
+              <div class="dpw-title">¡Sigue creando<br>la experiencia!</div>
+              <div class="dpw-sub">Activa las 24h el día del evento.</div>
+              <ul class="dpw-feats">
+                <li>Hasta 8 retos completos</li>
+                <li>Ranking en tiempo real</li>
+                <li>Recuerdo: fotos, audios, vídeos</li>
+                <li>Email del recuerdo al terminar</li>
+              </ul>
+              <button class="dpw-cta">Comprar — <span id="dpwPrice">35</span>€</button>
+              <button class="dpw-save" onclick="openSaveModal()">💾 Guardar por email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:4px">
+        <div style="font-size:10px;color:#333;font-family:'Plus Jakarta Sans',sans-serif">Pulsa para interactuar</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVE MODAL -->
+<div class="save-modal" id="saveModal">
+  <div class="scard" id="saveCard">
+    <span class="scard-emoji">💾</span>
+    <div class="scard-title">Guardamos tu progreso</div>
+    <div class="scard-sub">Deja tu email y mañana te enviamos un recordatorio para activar la experiencia de <strong id="saveName" style="color:var(--cream)">Sara</strong>.</div>
+    <input class="scard-input" type="email" placeholder="tu@email.com" id="saveEmail">
+    <button class="scard-btn" onclick="confirmSave()">Guardar y recibir recordatorio</button>
+    <div class="scard-skip" onclick="closeSaveModal()">Ahora no, quizá luego</div>
+  </div>
+</div>
+
+<script>
+// NAV + PILL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+  document.getElementById('pill').classList.toggle('vis',window.scrollY>600);
+});
+
+// FAQ
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item'),open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+// ── SELECTOR ──
+let cE='🎂',cN='Cumpleaños',bodaP='155';
+function selEvt(card,emoji,nombre,tipo,precio){
+  document.querySelectorAll('.event-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  cE=emoji;cN=nombre;
+  document.getElementById('tEvEmoji').textContent=emoji;
+  document.getElementById('tEvName').textContent=nombre;
+  const subs={sorpresa:'Solo disponible como recorrido sorpresa',ambos:'Elige cómo quieres que sea la experiencia',tres:'Elige el tipo de experiencia',juego:'Solo disponible como quiz en grupo',boda:'Solo disponible como quiz en grupo'};
+  document.getElementById('tEvSub').textContent=subs[tipo]||'';
+  ['g2','g3','gS','gJ','gB'].forEach(id=>document.getElementById(id).style.display='none');
+  if(tipo==='ambos')document.getElementById('g2').style.display='';
+  else if(tipo==='tres'){
+    document.getElementById('g3').style.display='';
+    const es=nombre.includes('Soltera');
+    const p=nombre.includes('Soltero')?'45':'65';
+    document.getElementById('ps3').textContent=p;
+    document.getElementById('pj3').textContent=p;
+  }
+  else if(tipo==='sorpresa')document.getElementById('gS').style.display='';
+  else if(tipo==='juego'){
+    document.getElementById('gJ').style.display='';
+    document.getElementById('pJ').textContent=precio;
+    if(emoji==='👶'){document.getElementById('jDesc').textContent='Historia del niño, trivial para todas las edades y recuerdo colectivo.';document.getElementById('jFeat').textContent='Historia interactiva del niño';}
+  }
+  else if(tipo==='boda')document.getElementById('gB').style.display='';
+  setSI(1,'don');setSI(2,'act');setSI(3,'idl');
+  document.getElementById('step2').classList.add('vis');
+  setTimeout(()=>document.getElementById('step2').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function goStep1(){
+  document.getElementById('step2').classList.remove('vis');
+  document.querySelectorAll('.event-card').forEach(c=>c.classList.remove('selected'));
+  setSI(1,'act');setSI(2,'idl');setSI(3,'idl');
+  document.getElementById('step1').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setSI(n,st){
+  document.getElementById('si'+n).className='si'+(st==='act'?' act':st==='don'?' don':'');
+  const nm=document.getElementById('sn'+n);
+  nm.className='si-n '+(st==='act'?'act':st==='don'?'don':'idl');
+  nm.textContent=st==='don'?'✓':n;
+}
+function selBoda(el,p){
+  document.querySelectorAll('.bt-row').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');bodaP=p;
+  document.getElementById('bodaBtn').textContent=p;
+}
+
+// ── PHONE SHOWCASE ──
+let curScreen=0;
+function showPhoneScreen(n){
+  const s=document.getElementById('pscreens');
+  s.style.transform=`translateX(${-n*33.33}%)`;
+  curScreen=n;
+  document.querySelectorAll('.pcd').forEach((d,i)=>d.classList.toggle('active',i===n));
+  const dots=document.querySelectorAll('.phone-prog-bar .ppb');
+  dots.forEach((d,i)=>d.classList.toggle('d',i<=n));
+  document.querySelectorAll('.pnb').forEach((b,i)=>b.classList.toggle('on',i===n));
+}
+// Auto-rotate
+setInterval(()=>showPhoneScreen((curScreen+1)%3),4000);
+
+// ── DEMO ──
+function openDemo(tipo,emoji,nombre,precio){
+  cE=emoji;cN=nombre;
+  document.getElementById('dEmoji').textContent=emoji;
+  document.getElementById('dEvent').innerHTML=`${nombre} de <span id="dName2">${document.getElementById('dName').value||'Sara'}</span>`;
+  document.getElementById('dBtnPrice').textContent=precio;
+  document.getElementById('dpwPrice').textContent=precio;
+  document.getElementById('saveName').textContent=document.getElementById('dName').value||'Sara';
+  document.getElementById('dName').value='';
+  document.getElementById('dQ').value='';
+  document.getElementById('dA').value='';
+  document.getElementById('pDrop').className='pdrop';
+  document.getElementById('pDrop').innerHTML='<div style="font-size:28px;margin-bottom:7px">📷</div><p><strong>Subir una foto</strong><br><span style="font-size:11px;color:#555">JPG o PNG · Máx. 5MB</span></p>';
+  document.querySelectorAll('.dopt').forEach(o=>{o.className='dopt';o.onclick=null;});
+  document.querySelectorAll('.dopt')[0].onclick=()=>dPick(document.querySelectorAll('.dopt')[0],false);
+  document.querySelectorAll('.dopt')[1].onclick=()=>dPick(document.querySelectorAll('.dopt')[1],true);
+  document.querySelectorAll('.dopt')[2].onclick=()=>dPick(document.querySelectorAll('.dopt')[2],false);
+  document.querySelectorAll('.dopt')[3].onclick=()=>dPick(document.querySelectorAll('.dopt')[3],false);
+  document.getElementById('dFDrop').innerHTML='<div style="font-size:26px;margin-bottom:5px">📸</div><p style="font-size:10px;color:#555">La foto del protagonista aparece aquí.</p>';
+  document.getElementById('dpaywall').classList.remove('on');
+  goDs(1);dPhoneGo(0);
+  document.getElementById('demoOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  setSI(2,'don');setSI(3,'act');
+}
+function closeDemo(){document.getElementById('demoOverlay').classList.remove('open');document.body.style.overflow='';}
+function goDs(n){
+  document.querySelectorAll('.dstep').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('ds'+n);if(el)el.classList.add('active');
+  if(n===4){dPhoneGo(3);setTimeout(()=>{dPhoneGo(4);setTimeout(showDPaywall,1200);},1000);}
+}
+function dPhoneGo(n){
+  document.querySelectorAll('.dps').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('dps'+n);if(el)el.classList.add('on');
+  document.querySelectorAll('.dphone-prog .dpp').forEach((d,i)=>d.classList.toggle('d',i<=n));
+  document.querySelectorAll('.dpnb').forEach((b,i)=>b.classList.toggle('on',[0,1,3,4][i]===n));
+}
+function updName(v){const n=v||'Sara';const el=document.getElementById('dName2');if(el)el.textContent=n;document.getElementById('dRankName').textContent=n;document.getElementById('saveName').textContent=n;}
+function updQ(v){document.getElementById('dPhQ').textContent=v||'¿Cuál es el mayor vicio de Sara?';}
+function updA(v){document.getElementById('dCO').textContent=v||'El café con leche a las 11';}
+function dPick(el,correct){
+  document.querySelectorAll('.dopt').forEach(o=>{o.className='dopt';o.onclick=null;});
+  el.classList.add(correct?'c':'w');
+  if(!correct)document.getElementById('dCO').classList.add('c');
+  setTimeout(()=>dPhoneGo(2),900);
+}
+function upPhoto(){const a=document.getElementById('pDrop');a.classList.add('done');a.innerHTML='<div style="font-size:26px;margin-bottom:6px">✅</div><p style="color:#4ade80"><strong>Foto subida</strong></p>';}
+function dConfFoto(){document.getElementById('dFDrop').innerHTML='<div style="font-size:22px;color:#4ade80;margin-bottom:3px">✅</div><p style="color:#4ade80;font-size:10px">¡Foto guardada en el recuerdo!</p>';setTimeout(()=>dPhoneGo(3),700);}
+function showDPaywall(){document.getElementById('dpaywall').classList.add('on');}
+function openSaveModal(){document.getElementById('saveModal').classList.add('open');}
+function closeSaveModal(){document.getElementById('saveModal').classList.remove('open');}
+function confirmSave(){
+  const email=document.getElementById('saveEmail').value;
+  if(!email)return;
+  document.getElementById('saveCard').innerHTML=`<span class="scard-emoji">🎉</span><div class="scard-title">¡Guardado!</div><div class="scard-sub">Mañana te enviamos un email a <strong style="color:var(--cream)">${email}</strong> con todo listo para activar la experiencia.</div><button onclick="closeSaveModal()" style="width:100%;padding:13px;border-radius:10px;background:var(--coral);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;margin-top:8px">Cerrar</button>`;
+}
+</script>
+</body>
+</html>
